@@ -21,14 +21,31 @@ https://github.com/Joao147258/context-engine/issues
 
 ---
 
-## Status: 🔜 Pronto pra iniciar (Milestone 1 — Chunker manual)
+## Status: 🔜 Pronto pra iniciar (Domínio)
 
-| # | Issue | Arquivo |
-|---|-------|---------|
-| [#1](https://github.com/Joao147258/context-engine/issues/1) | Criar `tipos.ts` — interfaces do domínio | `src/Dominio/tipos.ts` |
-| [#2](https://github.com/Joao147258/context-engine/issues/2) | Implementar `criarChunks()` — chunker manual | `src/Dominio/chunker-manual.ts` |
-| [#3](https://github.com/Joao147258/context-engine/issues/3) | Testes unitários do chunker com fixtures | `src/Dominio/__tests__/` |
-| [#22](https://github.com/Joao147258/context-engine/issues/22) | Criar `index.ts` barrel export | `src/Dominio/index.ts` |
+### Tipos e contratos
+
+| # | Issue |
+|---|-------|
+| [#24](https://github.com/Joao147258/context-engine/issues/24) | Criar interface `DadosArquivo` |
+| [#25](https://github.com/Joao147258/context-engine/issues/25) | Criar interface `ChunkInput` |
+| [#26](https://github.com/Joao147258/context-engine/issues/26) | Criar type `TipoChunk` |
+| [#27](https://github.com/Joao147258/context-engine/issues/27) | Criar barrel export `index.ts` |
+
+### Chunker manual
+
+| # | Issue |
+|---|-------|
+| [#28](https://github.com/Joao147258/context-engine/issues/28) | Implementar divisão por headings |
+| [#29](https://github.com/Joao147258/context-engine/issues/29) | Implementar detecção de blocos de código |
+| [#30](https://github.com/Joao147258/context-engine/issues/30) | Implementar detecção de tags em texto |
+
+### Testes
+
+| # | Issue |
+|---|-------|
+| [#31](https://github.com/Joao147258/context-engine/issues/31) | Criar fixtures de teste |
+| [#32](https://github.com/Joao147258/context-engine/issues/32) | Criar testes unitários do chunker |
 
 ---
 
