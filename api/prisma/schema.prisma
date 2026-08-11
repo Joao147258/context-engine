@@ -1,0 +1,56 @@
+// ============================================================
+// Prisma Schema — Context Engine
+// Provider: SQLite (dev) — trocar para MySQL/Postgres em prod
+// ============================================================
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ============================================================
+// MODELOS DE DOMÍNIO
+// ============================================================
+
+model Arquivo {
+  id      String   @id @default(uuid())
+  nome    String             // nome original (ex: "nestjs-guards.md")
+  caminho String             // caminho completo ou relativo
+  hash    String   @unique   // SHA256 do conteúdo → idempotência na reingestão
+  tipo    String             // "markdown" | "typescript" | "java"
+  criadoEm DateTime @default(now())
+
+  chunks Chunk[]
+}
+
+model Chunk {
+  id              String   @id @default(uuid())
+  arquivoId       String
+  arquivo         Arquivo  @relation(fields: [arquivoId], references: [id], onDelete: Cascade)
+
+  indice          Int              // posição sequencial no arquivo (0, 1, 2...)
+  conteudo        String           // o texto do pedaço
+  hashConteudo    String   @unique // SHA256 do conteúdo → idempotência do chunk
+  linhaInicio     Int              // linha onde começa no arquivo original
+  linhaFim        Int              // linha onde termina
+  tipo            String           // "texto" | "codigo" | "tabela" | "cabecalho"
+  linguagem       String?          // se tipo=codigo: "typescript", "java", "sql"
+  secaoPai        String?          // heading markdown pai: "## Guards"
+  tags            String?          // tags extraídas: "Guard,Chain of Responsibility,Segurança"
+
+  // Navegação entre chunks (base do context routing)
+  chunkAnteriorId String?          // FK auto-referenciada → chunk anterior
+  chunkProximoId  String?          // FK auto-referenciada → próximo chunk
+
+  criadoEm DateTime @default(now())
+
+  // Busca: listar chunks de um arquivo em ordem
+  @@index([arquivoId, indice])
+  // Busca: chunks por tipo dentro de um arquivo
+  @@index([arquivoId, tipo])
+}

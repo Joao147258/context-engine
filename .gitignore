@@ -1,0 +1,23 @@
+# Dependências
+api/node_modules/
+
+# Build
+api/dist/
+
+# Prisma generated client (gerado automaticamente, não versionar)
+api/src/generated/
+
+# Banco SQLite (dados locais, cada dev tem o seu)
+api/prisma/dev.db
+api/prisma/dev.db-journal
+
+# Ambiente
+api/.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
